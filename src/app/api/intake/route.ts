@@ -115,15 +115,15 @@ export async function POST(req: NextRequest) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 12_000);
 
-    const llmRes = await fetch("https://api.openai.com/v1/chat/completions", {
+    const llmRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+        Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
       },
       signal: controller.signal,
       body: JSON.stringify({
-        model: "gpt-5-nano",
+        model: "openai/gpt-oss-20b",
         response_format: { type: "json_object" },
         max_tokens: 900,
         messages: [
