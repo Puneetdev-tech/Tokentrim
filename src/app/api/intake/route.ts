@@ -100,7 +100,19 @@ export async function POST(req: NextRequest) {
       { p_amount: WORST_CASE_COST_USD, p_daily_cap: DAILY_CAP_USD },
     );
 
-    if (budgetErr || !budgetOk) {
+    if (budgetErr) {
+      console.error("reserve_llm_budget error:", budgetErr);
+      return NextResponse.json(
+        {
+          fallbackToManual: true,
+          error:
+            "AI intake is temporarily unavailable. Please use the manual form—the cost engine works identically.",
+        },
+        { status: 503 },
+      );
+    }
+
+    if (!budgetOk) {
       return NextResponse.json(
         {
           fallbackToManual: true,
@@ -125,7 +137,7 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         model: "openai/gpt-oss-20b",
         response_format: { type: "json_object" },
-        max_tokens: 900,
+        max_tokens: 1600,
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
           { role: "user", content: description },
@@ -134,6 +146,8 @@ export async function POST(req: NextRequest) {
     }).finally(() => clearTimeout(timeout));
 
     if (!llmRes.ok) {
+      const errBody = await llmRes.text().catch(() => "");
+      console.error("Groq intake API error:", llmRes.status, errBody);
       return NextResponse.json(
         {
           fallbackToManual: true,
@@ -150,6 +164,7 @@ export async function POST(req: NextRequest) {
     const validated = IntakeResponseSchema.safeParse(parsedJson);
 
     if (!validated.success) {
+      console.error("Intake Zod validation failed:", validated.error.issues, "raw:", parsedJson);
       return NextResponse.json(
         {
           fallbackToManual: true,
@@ -160,12 +175,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const hasInvalidModel = validated.data.lines.some((line) => {
+    const invalidLine = validated.data.lines.find((line) => {
       const model = MODEL_BY_ID[line.modelId];
       return !model || model.provider !== line.provider;
     });
 
-    if (hasInvalidModel) {
+    if (invalidLine) {
+      console.error("Intake model/provider mismatch:", invalidLine.provider, invalidLine.modelId);
       return NextResponse.json(
         {
           fallbackToManual: true,

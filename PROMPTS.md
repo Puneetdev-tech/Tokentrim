@@ -7,7 +7,7 @@ TokenTrim uses an LLM in **exactly one place**: `POST /api/intake` (`src/app/api
 - **Endpoint:** Groq OpenAI-compatible API (`https://api.groq.com/openai/v1/chat/completions`, authenticated via `GROQ_API_KEY`)
 - **Model:** `openai/gpt-oss-20b` (small, fast, low cost—extraction does not require a frontier model)
 - **Output mode:** `response_format: { type: "json_object" }`
-- **Token cap:** `max_tokens: 900`
+- **Token cap:** `max_tokens: 1600`
 - **Timeout:** 12 seconds via `AbortController`
 - **Input cap:** 1,200 characters max
 

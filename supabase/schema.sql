@@ -65,3 +65,5 @@ begin
   return true;
 end;
 $$;
+
+NOTIFY pgrst, 'reload schema';
