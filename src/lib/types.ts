@@ -106,6 +106,7 @@ export interface LineOptimizationResult {
     batch: number;
     committedCapacity: number;
   };
+  optionalFrontierRoutingSavings?: number;
   totalSelfServeSavings: number;
   totalSavingsWithMeterline: number;
   reason: string;
