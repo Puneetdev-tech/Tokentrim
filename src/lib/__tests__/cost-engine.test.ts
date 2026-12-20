@@ -4,7 +4,7 @@ import {
   calculateBaseMonthlyCost,
   calculateCostReport,
 } from "../cost-engine";
-import { MODELS, getModelOrThrow } from "../pricing";
+import { MODELS, MODEL_BY_ID, getModelOrThrow } from "../pricing";
 import { IntakeResponseSchema, type WorkloadLine } from "../types";
 
 const baseLine: WorkloadLine = {
@@ -159,5 +159,63 @@ describe("Plain-English Intake Schema Validation", () => {
       lines: [{ ...baseLine, provider: "unknown-corp" }],
     };
     expect(IntakeResponseSchema.safeParse(badProvider).success).toBe(false);
+  });
+
+  it("10. enforces mutually exclusive downgrade vs. routing (never both > 0)", () => {
+    const lines: WorkloadLine[] = [
+      { ...baseLine, qualityRequirement: "good_enough" },
+      { ...baseLine, qualityRequirement: "cheapest", taskType: "classification_extraction" },
+      { ...baseLine, qualityRequirement: "must_stay_frontier", taskType: "code_generation" },
+    ];
+
+    for (const line of lines) {
+      const result = analyzeWorkloadLine(line);
+      expect(result.levers.downgrade > 0 && result.levers.routing > 0).toBe(false);
+    }
+  });
+
+  it("11. excludes optional frontier routing savings from headline totals on must_stay_frontier", () => {
+    const frontierLine: WorkloadLine = {
+      ...baseLine,
+      taskType: "code_generation",
+      qualityRequirement: "must_stay_frontier",
+      cachedPrefixShare: 0,
+      batchableShare: 0,
+    };
+    const result = analyzeWorkloadLine(frontierLine);
+    expect(result.recommendedModelId).toBe(frontierLine.modelId);
+    expect(result.levers.downgrade).toBe(0);
+    expect(result.levers.routing).toBe(0);
+    expect(result.optionalFrontierRoutingSavings).toBeGreaterThan(0);
+    expect(result.totalSelfServeSavings).toBe(0);
+  });
+
+  it("12. rejects malformed enums and non-positive counts in LLM intake output", () => {
+    const badTask = {
+      lines: [{ ...baseLine, taskType: "magic_reasoning" }],
+    };
+    expect(IntakeResponseSchema.safeParse(badTask).success).toBe(false);
+
+    const badRequests = {
+      lines: [{ ...baseLine, requestsPerMonth: 0 }],
+    };
+    expect(IntakeResponseSchema.safeParse(badRequests).success).toBe(false);
+
+    const badTokens = {
+      lines: [{ ...baseLine, avgInputTokens: -100 }],
+    };
+    expect(IntakeResponseSchema.safeParse(badTokens).success).toBe(false);
+  });
+
+  it("13. catches hallucinated modelIds and provider/model mismatches via MODEL_BY_ID", () => {
+    const isCatalogValid = (provider: string, modelId: string) => {
+      const model = MODEL_BY_ID[modelId];
+      return Boolean(model && model.provider === provider);
+    };
+
+    expect(isCatalogValid("openai", "gpt-5.6-sol")).toBe(true);
+    expect(isCatalogValid("openai", "gpt-99-imaginary")).toBe(false);
+    expect(isCatalogValid("openai", "claude-opus-5-5")).toBe(false);
+    expect(isCatalogValid("anthropic", "gpt-5.6-sol")).toBe(false);
   });
 });
