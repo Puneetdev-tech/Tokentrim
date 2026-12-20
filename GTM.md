@@ -1,47 +1,38 @@
 # Go-To-Market Strategy
 
-## Positioning
+## Target User
 
-TokenTrim is a free, zero-login LLM cost-optimization calculator built as a bottom-up lead engine for **Meterline**. Instead of gating a generic ROI spreadsheet behind a sales form, TokenTrim gives engineering teams an immediate, deterministic, zero-double-counting savings breakdown across 6 providers and 18 models—earning technical trust before pitching Meterline's 20% committed-capacity savings.
+**VP of Engineering, Head of AI, or Technical Co-Founder at a Seed to Series B B2B SaaS company (15–120 employees)** spending **$3,000–$40,000/month** across OpenAI, Anthropic, or Google APIs. They own gross margin and infrastructure spend, are technical enough to distrust gated "ROI calculators," and lack two free days to audit caching, batching, and cross-provider pricing manually.
 
-## Ideal Customer Profile (ICP)
+## The Trigger Moment & Search Intent
 
-- **Primary buyer:** CTOs, VP Engineering, Staff AI/Platform Engineers, and technical founders at Seed to Series B AI-native SaaS companies.
-- **Spend profile:** $2,000–$50,000/month across OpenAI, Anthropic, Google, Mistral, DeepSeek, or Groq.
-- **Pain point:** LLM API bills have quietly become a top-3 COGS line item, but engineers lack time to model prompt-caching hit rates, async batch windows, and cross-provider downgrades without overestimating savings.
-- **Disqualifier:** Hobbyists spending <$100/month (still served honestly via the "already efficient" state to build goodwill, but not routed to sales).
+The monthly cloud and API invoice lands on the 1st of the month—or a board deck review flags gross margin slipping below 70% because an LLM feature scaled faster than expected. That evening, the engineering lead searches:
+- *"reduce OpenAI API bill without losing quality"*
+- *"Anthropic prompt caching vs batch pricing calculator"*
+- *"cheaper alternative to Claude Opus / GPT-5 for classification"*
 
-## Core Growth Loop (Product-Led Virality)
+## Where They Spend Time Online
 
-1. An engineer runs their workload (via 1-click preset, plain-English Groq intake, or manual sliders) and discovers $15k–$80k/year in realistic savings.
-2. They click **Copy public share link** to drop `/r/<slug>` into their company's `#engineering` or `#finance` Slack channel.
-3. The dynamic `next/og` preview card displays the exact monthly/annual savings directly in Slack, Linear, or X—without leaking any email or company PII—pulling teammates and peers back to run their own workloads.
+- **Communities:** Hacker News (`news.ycombinator.com`), `r/LLMDevs`, `r/SaaS`, and `r/LocalLLaMA`.
+- **Newsletters:** *The Pragmatic Engineer*, *Latent Space*, *TLDR AI*, and *ByteByteGo*.
+- **Discord & Slack:** Latent Space Discord, LangChain Discord, Vercel Community Discord, and private CTO/founder Slack groups (Rands Leadership Slack, YC Bookface).
+- **X (Twitter):** AI engineering and FinOps lists following practitioners who share real token-cost teardowns and model benchmarks.
 
-## 4-Week Launch Playbook
+## Getting the First 100 Users in 30 Days ($0 Paid Budget)
 
-### Week 1: Technical Credibility Launch
-- **Show HN ("Show HN: TokenTrim – Deterministic LLM cost optimizer with zero double-counting"):** Lead with the engineering angle—why naive calculators stack 60% downgrade + 50% caching + 50% batching into impossible >100% savings, and link directly to `src/lib/cost-engine.ts` and `PRICING_SOURCES.md`.
-- **X / Twitter thread:** Post 3 real anonymized workload audits (Support Bot + Tagger, Claude Opus RAG, Gemini Code Agent) using live `/r/<slug>` cards and invite founders to reply with their stack for a public teardown.
-- **Developer communities:** Share in `r/LLMDevs`, `r/LocalLLaMA`, `r/SaaS`, and AI engineering Discords (Latent Space, LangChain, Vercel) framed around the Dec 2026 6-provider pricing comparison rather than a sales pitch.
+1. **Days 1–7 — Show HN & Technical Teardown (Target: 40 users):** Launch *"Show HN: TokenTrim – Deterministic LLM cost optimizer with zero double-counting."* Link directly to `src/lib/cost-engine.ts` and `PRICING_SOURCES.md` so engineers see the math is auditable, not marketing fluff.
+2. **Days 8–14 — X Teardown Thread + Community Posts (Target: 25 users):** Publish 3 anonymized workload audits using live `/r/<slug>` Open Graph preview cards (Support Bot + Tagger, Claude Opus RAG, Gemini Code Agent) on X, `r/LLMDevs`, and Latent Space Discord. Invite teams to reply with their stack for a custom link.
+3. **Days 15–30 — Pre-Built Outbound Audits (Target: 35 users):** Identify 60 recently funded Seed/Series A AI startups from YC launches and Product Hunt. Estimate their likely pipeline in TokenTrim, generate a clean `/r/<slug>` URL, and send a 3-sentence cold email to the CTO with the pre-filled breakdown.
 
-### Week 2: Product Hunt & Founder Outbound
-- **Product Hunt launch:** Highlight zero-login instant calculation, 1-click example cards, and verifiable official provider rates.
-- **Targeted outbound (50 accounts/week):** Monitor YC launches, Hacker News "Launch HN" posts, and GitHub AI repos; pre-build a custom `/r/<slug>` estimate for their likely workload and send a 3-sentence cold email ("Ran a rough estimate on your RAG pipeline—looks like prompt caching + batching saves ~$1,800/mo before touching quality").
+## One Distribution Channel Only Meterline Could Use
 
-### Weeks 3–4: SEO & Price-Change Triggers
-- **Programmatic comparison pages (next iteration):** `/compare/claude-opus-vs-gemini-pro`, `/compare/prompt-caching-calculator`, targeting high-intent queries whenever OpenAI, Anthropic, or Google drops list prices.
-- **Pricing-update alerts:** Re-engage email leads automatically whenever a provider cuts token rates by >15%, linking them to an updated report.
+**Monthly "Anonymous Fleet Benchmark" Reports from Meterline's Routing Gateway:** Because Meterline already routes live production traffic across providers, Meterline can publish anonymized quarterly benchmarks (e.g., *"Median Series A support bot overpays 62% by skipping prompt caching"*) and embed a **"Compare your stack against this benchmark"** button that deep-links directly into TokenTrim. No standalone calculator or agency has live multi-tenant routing telemetry to back its numbers.
 
-## Conversion Path to Meterline
+## What Good Week-1 Numbers Look Like
 
-| Savings Tier | On-Page Experience | Meterline Action |
-| :--- | :--- | :--- |
-| **< $50/mo** | Honest *"You're already running lean"* banner; zero invented savings. | Build brand trust; no sales pitch. |
-| **$50–$999/mo** | Full self-serve waterfall + email copy of report. | Nurture list; alert when spend grows or prices shift. |
-| **≥ $1,000/mo** | High-contrast dark-slate **Meterline Committed Capacity** callout showing additional flat 20% off post-optimization spend + **"Book a savings call"** CTA. | Route lead from Supabase `leads` table to Meterline founder/AE within 2 hours with their exact `/r/<slug>` breakdown attached. |
-
-## Kill Criteria & Pivot Signals (Day 30)
-
-- **Visitor → Calculation rate < 25%:** Form still has too much friction; default directly into a pre-calculated interactive result on page load.
-- **Calculation → Email capture < 8%:** Report value is too easy to screenshot without saving; add downloadable CFO-ready PDF/CSV export gated behind email.
-- **High-savings lead → Booked call < 10%:** Buyers distrust the 20% Meterline committed-capacity claim; add a transparent breakdown of how Meterline pools/negotiates enterprise commitments.
+- **Unique visitors:** 600–1,000 (driven primarily by Show HN + X)
+- **Completed calculations:** 250+ (≥ 35% visitor-to-calculation rate)
+- **Public `/r/<slug>` links shared:** 30+ (≥ 12% share rate)
+- **Emails captured (`leads`):** 35+ (≥ 14% of calculators)
+- **High-savings MQLs (`≥ $1,000/mo`):** 8–12 qualified teams
+- **Meterline calls booked:** 2–3 in Week 1

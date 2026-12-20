@@ -1,53 +1,47 @@
 # Unit Economics
 
-## Marginal Cost per Report
+## Value of a Converted Customer to Meterline
 
-TokenTrim is engineered to run at **$0/month during MVP validation** and under **$0.002 per report at scale** by keeping all cost math deterministic in TypeScript and strictly bounding the single optional LLM call (`POST /api/intake`).
+Assume a typical Series A customer converted through TokenTrim spends **$12,000/month ($144,000/year)** on LLM APIs after self-serve optimizations. Meterline's committed-capacity pools and routing gateway deliver a flat **20% discount ($28,800/year gross savings)**.
 
-| Component | Current MVP Setup | Cost per 1,000 Reports | Hard Guardrail |
-| :--- | :--- | :---: | :--- |
-| **Cost engine math** | Deterministic TypeScript (client + server verify) | $0.00 | Zero external API calls |
-| **AI Plain-English Intake** | Groq Free Tier (`openai/gpt-oss-20b`, ~40% of users) | $0.00 (MVP) / ~$0.32 (paid tier) | Atomic `$2.00/day` Supabase RPC cap (`reserve_llm_budget`) + 10 req/hr/IP |
-| **Database (Supabase)** | Free tier (500 MB DB, 5 GB egress) | $0.00 (MVP) | Non-PII JSONB rows (~2 KB/report) |
-| **Hosting & OG Images (Vercel)** | Hobby free tier | $0.00 (MVP) | Lightweight CSS bars (zero chart libs; 112 kB JS) |
-| **Transactional Email (Resend)** | Free tier (100/day, 3,000/mo) | $0.00 (MVP) / ~$0.15 (paid, 15% lead rate) | 5 leads/hr/IP rate limit |
+- **Meterline pricing model:** 25% share of realized savings (equivalent to a 5% fee on managed spend) = **$7,200/year ACV ($600/month)**.
+- **Gross margin:** **80%** (routing gateway compute, observability, and support cost ~$120/month per account).
+- **Average customer lifetime:** **24 months** (high switching cost once routing and committed capacity are integrated).
+- **Customer LTV (gross-margin adjusted):** `$7,200 × 2 years × 0.80` = **$11,520 LTV**.
 
-## Monthly Infrastructure Cost by Scale Tier
+## Customer Acquisition Cost (CAC) by GTM Channel
 
-Assumptions: 40% of visitors use AI intake, 15% submit email for a saved copy, and `/r/[slug]` reports are cached at the CDN edge at higher tiers.
+TokenTrim's infrastructure costs **$0/month** at MVP scale and **~$0.002/report** at 30,000 reports/month (Supabase + Vercel + Resend + Groq capped at `$2/day`). Real CAC is founder/engineer time amortized at **$100/hour**:
 
-| Scale Tier | Reports / Day | Monthly Reports | Infra + AI + Email Cost / Mo | Effective Cost / Report |
-| :--- | :---: | :---: | :---: | :---: |
-| **MVP / Launch** | 100 | 3,000 | **$0 – $5** (Free tiers) | ~$0.000 – $0.0017 |
-| **Growth** | 1,000 | 30,000 | **~$70** (Vercel Pro $20 + Supabase Pro $25 + Resend Pro $20 + Groq ~$5) | ~$0.0023 |
-| **Scale** | 10,000 | 300,000 | **~$320** (Vercel Pro + usage ~$80 + Supabase Pro + Upstash Redis $40 + Resend $90 + Groq $110) | ~$0.0011 |
+| GTM Channel | Monthly Effort / Cost | Expected Closed Customers / Mo | Implied CAC |
+| :--- | :--- | :---: | :---: |
+| **Show HN / X / Dev Communities** | 12 hrs/mo ($1,200) + $50 infra | 2.0 | **$625** |
+| **Pre-Built Outbound `/r/<slug>` Audits** | 20 hrs/mo ($2,000) | 1.5 | **$1,333** |
+| **Meterline Fleet Benchmark Reports** | 8 hrs/mo ($800) | 2.5 | **$320** |
+| **Organic `/r/<slug>` Viral Sharing** | $20 infra | 1.0 | **$20** |
+| **Blended Total** | **$4,070/mo** | **7.0 / mo** | **$581** |
 
-Even if an adversary triggers the AI intake endpoint continuously, the Supabase `reserve_llm_budget` RPC caps maximum LLM exposure at **$2.00/day ($60/month)**—failing gracefully to the manual form with zero downtime.
+At a **$581 blended CAC** vs. **$11,520 LTV**, LTV:CAC is **19.8x** with **1.2-month payback**.
 
-## B2B Lead Funnel & Meterline ROI
+## Break-Even Conversion Rates (Report → Call → Customer)
 
-Assuming TokenTrim reaches **10,000 monthly visitors** via organic developer channels (HN, X, SEO, shared `/r/[slug]` links):
+To keep CAC under **$2,000** (maintaining a healthy >5x LTV:CAC and <4-month payback) at a blended program cost of **$4,000/month** generating **2,000 completed reports/month** ($2.00 cost per report):
 
-| Funnel Stage | Conversion Rate | Monthly Volume |
-| :--- | :---: | :---: |
-| Landing page visitors | — | 10,000 |
-| Completed cost calculations | 40% | 4,000 |
-| Email captures (`leads` table) | 15% of calculators | 600 |
-| High-savings MQLs (`≥ $1,000/mo` savings) | 20% of leads | 120 |
-| Qualified sales calls booked (SQLs) | 15% of MQLs | 18 |
-| Closed-won Meterline customers | 25% of SQLs | **4.5 / month** |
+- **Minimum profitable end-to-end rate (Report → Paying Customer):** `2 customers / 2,000 reports` = **0.10%**.
+- **Required funnel step rates to clear 0.10%:**
+  - Report → Email captured: **10%** (200 leads)
+  - Email → High-savings MQL (`≥ $1,000/mo`): **15%** (30 MQLs)
+  - MQL → Call booked: **20%** (6 SQLs)
+  - Call booked → Paying customer: **33%** (**2.0 customers/month** → **$2,000 CAC**)
 
-### Customer Acquisition Cost (CAC) vs. Lifetime Value (LTV)
+If actual performance hits our target funnel (15% email × 20% MQL × 15% call × 25% close = **0.1125%**), TokenTrim is profitable from Month 2 onward.
 
-- **Blended Monthly Program Cost (at 10k visitors/mo):** ~$70 infra + ~$1,500 amortized content/outbound/engineering maintenance = **~$1,570/mo**.
-- **Cost per High-Savings MQL:** `$1,570 / 120` = **~$13.08**.
-- **Cost per Booked SQL:** `$1,570 / 18` = **~$87.22**.
-- **Implied CAC (per closed customer):** `$1,570 / 4.5` = **~$349**.
-- **Illustrative Meterline ACV & LTV:** A mid-market customer spending **$10,000/mo** ($120k/yr) on LLM APIs saves $24k/yr via Meterline's 20% committed capacity. If Meterline retains a 25% share of realized savings (or equivalent 5% platform fee on managed spend), net revenue is **$6,000/yr ACV** (~$12,000 LTV assuming 24-month retention and 80% gross margin = **$9,600 gross-margin LTV**).
-- **LTV : CAC Ratio:** `~$9,600 : $349` ≈ **27.5x**, with **CAC payback under 1 month**.
+## Path to $1M ARR in 18 Months
 
-## Downside Sensitivity Check
+At **$7,200 ACV**, reaching **$1,000,000 ARR** requires **139 active paying customers** (or ~155 gross adds assuming 10% annual churn) over 18 months—an average of **8.6 new customers/month** (ramping from 2/month in Month 1 to 15/month by Month 18).
 
-If real-world conversion is **3x worse** than modeled (1.5 closed customers/month instead of 4.5):
-- Implied CAC rises to **~$1,047**.
-- LTV : CAC remains **~9.2x** with **~2.1 months** payback—well above the healthy 3x B2B SaaS threshold.
+For TokenTrim to drive this alone, four things must be true:
+1. **Traffic scale:** Reach **12,000–15,000 completed reports/month** by Month 12 via programmatic provider-comparison SEO pages, price-drop alerts, and Meterline benchmark embeds.
+2. **Steady high-spend mix:** At least **20% of email leads** must spend ≥ $5,000/month (otherwise ACV drops below $3,000 and customer count doubles).
+3. **Fast sales follow-up:** Meterline AEs must contact `high_savings_lead` signups within 2 hours with their `/r/<slug>` breakdown to sustain a ≥ 15% MQL-to-call rate.
+4. **Mid-market expansion:** Average account spend expands 25%+ in Year 2 as customers add more AI features, pushing effective ACV from $7.2k toward $9k+.
