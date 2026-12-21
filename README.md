@@ -4,7 +4,7 @@
 **Repository:** https://github.com/Puneetdev-tech/Tokentrim  
 **Demo Video (2–3 min walkthrough):** _[Add Loom / unlisted YouTube link before submission]_
 
-TokenTrim is a free, zero-login LLM cost-optimization calculator built for engineering leads and technical founders who want to cut API spend without guessing. It models downgrades, smart routing, prompt caching, and batch pricing across **6 providers and 18 models** using deterministic TypeScript math with zero double-counting, while serving as a high-trust lead-generation asset for Meterline.
+TokenTrim is a free, zero-login LLM cost-optimization calculator built for engineering leads and technical founders who want to cut API spend without guessing. It models downgrades, smart routing, prompt caching, and batch pricing across **6 providers and 17 models** using deterministic TypeScript math with zero double-counting, while serving as a high-trust lead-generation asset for Meterline. DeepSeek's official API only publishes 2 active models (`deepseek-v4-pro` and `deepseek-flash`), so no 3rd model was fabricated.
 
 ---
 

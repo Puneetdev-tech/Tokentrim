@@ -6,7 +6,7 @@
 - **Subheadline (20 words — limit ≤ 25):** `Compare model downgrades, smart routing, prompt caching, and batch pricing across six major providers—with deterministic math and zero double-counting.`
 - **Primary CTA:** `Calculate my LLM savings →`
 - **Secondary AI Intake CTA:** `Auto-fill form with AI`
-- **Trust Strip:** `✓ 6 providers` · `✓ 18 models` · `✓ Verified Dec 2026 rates` · `✓ Zero double-counting`
+- **Trust Strip:** `✓ 6 providers` · `✓ 17 models` · `✓ Verified Dec 2026 rates` · `✓ Zero double-counting`
 
 ## Social Proof Block *(Mocked — labeled as mocked)*
 

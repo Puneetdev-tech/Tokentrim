@@ -5,14 +5,14 @@ export const PRICING_CHECKED_DATE = "2026-12-21";
 export const MODELS: ModelPricing[] = [
   // --- OpenAI (https://developers.openai.com/api/docs/pricing) ---
   {
-    id: "gpt-5.6-sol",
+    id: "gpt-6.3-astra",
     provider: "openai",
-    name: "GPT-5.6 Sol",
+    name: "GPT-6.3 Astra",
     tier: "flagship",
-    inputPer1M: 4.0,
-    outputPer1M: 20.0,
+    inputPer1M: 8.0,
+    outputPer1M: 40.0,
     cachedInputPer1M: 0.4,
-    cacheWritePer1M: 5.0, // 1.25x for 30m cache
+    cacheWritePer1M: 8.0,
     batchDiscount: 0.5,
     batchNote: "OpenAI Batch API (50% off, 24h window)",
     taskScores: {
@@ -27,14 +27,14 @@ export const MODELS: ModelPricing[] = [
     checkedDate: PRICING_CHECKED_DATE,
   },
   {
-    id: "gpt-5.6-terra",
+    id: "gpt-6.2-sol",
     provider: "openai",
-    name: "GPT-5.6 Terra",
+    name: "GPT-6.2 Sol",
     tier: "mid",
     inputPer1M: 2.0,
-    outputPer1M: 12.0,
-    cachedInputPer1M: 0.2,
-    cacheWritePer1M: 2.5,
+    outputPer1M: 10.0,
+    cachedInputPer1M: 0.1,
+    cacheWritePer1M: 2.0,
     batchDiscount: 0.5,
     batchNote: "OpenAI Batch API (50% off, 24h window)",
     taskScores: {
@@ -49,14 +49,14 @@ export const MODELS: ModelPricing[] = [
     checkedDate: PRICING_CHECKED_DATE,
   },
   {
-    id: "gpt-5.6-luna",
+    id: "gpt-6-luna",
     provider: "openai",
-    name: "GPT-5.6 Luna",
+    name: "GPT-6 Luna",
     tier: "small",
-    inputPer1M: 0.2,
-    outputPer1M: 1.2,
-    cachedInputPer1M: 0.02,
-    cacheWritePer1M: 0.25,
+    inputPer1M: 0.1,
+    outputPer1M: 0.5,
+    cachedInputPer1M: 0.01,
+    cacheWritePer1M: 0.1,
     batchDiscount: 0.5,
     batchNote: "OpenAI Batch API (50% off, 24h window)",
     taskScores: {
@@ -65,28 +65,6 @@ export const MODELS: ModelPricing[] = [
       summarisation: 2,
       code_generation: 1,
       rag_qa: 2,
-      agentic: 1,
-    },
-    sourceUrl: "https://developers.openai.com/api/docs/pricing",
-    checkedDate: PRICING_CHECKED_DATE,
-  },
-  {
-    id: "gpt-5-nano",
-    provider: "openai",
-    name: "GPT-5 Nano",
-    tier: "small",
-    inputPer1M: 0.05,
-    outputPer1M: 0.4,
-    cachedInputPer1M: 0.005,
-    cacheWritePer1M: 0.05, // No write surcharge on GPT-5.5 and earlier
-    batchDiscount: 0.5,
-    batchNote: "OpenAI Batch API (50% off, 24h window)",
-    taskScores: {
-      chat: 1,
-      classification_extraction: 2,
-      summarisation: 1,
-      code_generation: 1,
-      rag_qa: 1,
       agentic: 1,
     },
     sourceUrl: "https://developers.openai.com/api/docs/pricing",
@@ -101,7 +79,7 @@ export const MODELS: ModelPricing[] = [
     tier: "flagship",
     inputPer1M: 4.0,
     outputPer1M: 20.0,
-    cachedInputPer1M: 0.2, // 0.05x read
+    cachedInputPer1M: 0.2,
     cacheWritePer1M: 5.0, // 1.25x 5m write
     batchDiscount: 0.5,
     batchNote: "Anthropic Message Batches (50% off, 24h window)",
@@ -123,7 +101,7 @@ export const MODELS: ModelPricing[] = [
     tier: "mid",
     inputPer1M: 2.0,
     outputPer1M: 10.0,
-    cachedInputPer1M: 0.1, // 0.05x read
+    cachedInputPer1M: 0.1,
     cacheWritePer1M: 2.5, // 1.25x 5m write
     batchDiscount: 0.5,
     batchNote: "Anthropic Message Batches (50% off, 24h window)",
@@ -145,7 +123,7 @@ export const MODELS: ModelPricing[] = [
     tier: "small",
     inputPer1M: 0.1,
     outputPer1M: 0.5,
-    cachedInputPer1M: 0.01, // 0.1x read
+    cachedInputPer1M: 0.01,
     cacheWritePer1M: 0.125, // 1.25x 5m write
     batchDiscount: 0.5,
     batchNote: "Anthropic Message Batches (50% off, 24h window)",
@@ -163,14 +141,14 @@ export const MODELS: ModelPricing[] = [
 
   // --- Google Gemini (https://aistudio.google.com/docs/pricing) ---
   {
-    id: "gemini-3.1-pro-preview",
+    id: "gemini-4-carbon",
     provider: "google",
-    name: "Gemini 3.1 Pro",
+    name: "Gemini 4 Carbon",
     tier: "flagship",
-    inputPer1M: 2.0,
-    outputPer1M: 12.0,
+    inputPer1M: 4.0,
+    outputPer1M: 20.0,
     cachedInputPer1M: 0.2,
-    cacheWritePer1M: 2.0,
+    cacheWritePer1M: 4.0,
     batchDiscount: 0.5,
     batchNote: "Gemini Batch API (50% off, 24h window)",
     taskScores: {
@@ -185,14 +163,14 @@ export const MODELS: ModelPricing[] = [
     checkedDate: PRICING_CHECKED_DATE,
   },
   {
-    id: "gemini-3.8-flash",
+    id: "gemini-4-hydrogen",
     provider: "google",
-    name: "Gemini 3.8 Flash",
+    name: "Gemini 4 Hydrogen",
     tier: "mid",
-    inputPer1M: 0.75,
-    outputPer1M: 3.75,
+    inputPer1M: 1.5,
+    outputPer1M: 7.5,
     cachedInputPer1M: 0.075,
-    cacheWritePer1M: 0.75,
+    cacheWritePer1M: 1.5,
     batchDiscount: 0.5,
     batchNote: "Gemini Batch API (50% off, 24h window)",
     taskScores: {
@@ -213,8 +191,8 @@ export const MODELS: ModelPricing[] = [
     tier: "small",
     inputPer1M: 0.25,
     outputPer1M: 1.5,
-    cachedInputPer1M: 0.025,
-    cacheWritePer1M: 0.25,
+    cachedInputPer1M: null,
+    cacheWritePer1M: null,
     batchDiscount: 0.5,
     batchNote: "Gemini Batch API (50% off, 24h window)",
     taskScores: {
@@ -231,7 +209,7 @@ export const MODELS: ModelPricing[] = [
 
   // --- Mistral (https://docs.mistral.ai/inference/pricing) ---
   {
-    id: "mistral-large-4",
+    id: "mistral-large-4-0",
     provider: "mistral",
     name: "Mistral Large 4",
     tier: "flagship",
@@ -253,19 +231,19 @@ export const MODELS: ModelPricing[] = [
     checkedDate: PRICING_CHECKED_DATE,
   },
   {
-    id: "mistral-small-4",
+    id: "mistral-5-flash",
     provider: "mistral",
-    name: "Mistral Small 4",
+    name: "Mistral 5 Flash",
     tier: "mid",
-    inputPer1M: 0.15,
+    inputPer1M: 0.21,
     outputPer1M: 0.6,
-    cachedInputPer1M: null,
-    cacheWritePer1M: null,
+    cachedInputPer1M: 0.025,
+    cacheWritePer1M: 0.21,
     batchDiscount: 0.5,
     batchNote: "Mistral Batch Processing (50% off)",
     taskScores: {
       chat: 2,
-      classification_extraction: 2,
+      classification_extraction: 3,
       summarisation: 2,
       code_generation: 2,
       rag_qa: 2,
@@ -280,7 +258,7 @@ export const MODELS: ModelPricing[] = [
     name: "Mistral 5 Nano",
     tier: "small",
     inputPer1M: 0.105,
-    outputPer1M: 0.3, // Verified against docs.mistral.ai/inference/pricing
+    outputPer1M: 0.3,
     cachedInputPer1M: 0.0125,
     cacheWritePer1M: 0.105,
     batchDiscount: 0.5,
@@ -298,17 +276,18 @@ export const MODELS: ModelPricing[] = [
   },
 
   // --- DeepSeek (https://api-docs.deepseek.com/quick_start/pricing/) ---
+  // DeepSeek's official API currently publishes 2 active models only.
   {
     id: "deepseek-v4-pro",
     provider: "deepseek",
     name: "DeepSeek V4 Pro",
     tier: "flagship",
-    inputPer1M: 1.32,
+    inputPer1M: 1.32, // Peak rate (off-peak: $0.66/$1.98)
     outputPer1M: 3.96,
-    cachedInputPer1M: 0.044,
+    cachedInputPer1M: 0.044, // Off-peak cached: $0.022
     cacheWritePer1M: 1.32,
     batchDiscount: 0.5,
-    batchNote: "DeepSeek Off-Peak window (50% off for async jobs)",
+    batchNote: "DeepSeek Off-Peak window (50% off: $0.66/$1.98, cached $0.022)",
     taskScores: {
       chat: 3,
       classification_extraction: 3,
@@ -325,12 +304,12 @@ export const MODELS: ModelPricing[] = [
     provider: "deepseek",
     name: "DeepSeek V4.1 Flash",
     tier: "mid",
-    inputPer1M: 0.3,
+    inputPer1M: 0.3, // Peak rate (off-peak: $0.15/$0.60)
     outputPer1M: 1.2,
-    cachedInputPer1M: 0.006,
+    cachedInputPer1M: 0.006, // Cached peak rate
     cacheWritePer1M: 0.3,
     batchDiscount: 0.5,
-    batchNote: "DeepSeek Off-Peak window (50% off for async jobs)",
+    batchNote: "DeepSeek Off-Peak window (50% off: $0.15/$0.60)",
     taskScores: {
       chat: 2,
       classification_extraction: 3,
@@ -344,19 +323,39 @@ export const MODELS: ModelPricing[] = [
   },
 
   // --- Groq Hosted Open-Weight (https://groq.com/pricing) ---
-  // Note: llama-3.3-70b-versatile and llama-3.1-8b-instant were deprecated June 17, 2026
-  // and decommissioned August 16, 2026 on Groq free/developer tiers.
+  {
+    id: "qwen/qwen3.8-27b",
+    provider: "groq",
+    name: "Qwen 3.8 27B (Groq)",
+    tier: "flagship",
+    inputPer1M: 0.8,
+    outputPer1M: 4.0,
+    cachedInputPer1M: 0.4, // 50% off cached input
+    cacheWritePer1M: 0.8,
+    batchDiscount: 0,
+    batchNote: "Batch API not supported for this model",
+    taskScores: {
+      chat: 3,
+      classification_extraction: 3,
+      summarisation: 3,
+      code_generation: 2,
+      rag_qa: 3,
+      agentic: 2,
+    },
+    sourceUrl: "https://groq.com/pricing",
+    checkedDate: PRICING_CHECKED_DATE,
+  },
   {
     id: "openai/gpt-oss-120b",
     provider: "groq",
     name: "GPT-OSS 120B (Groq)",
-    tier: "flagship",
+    tier: "mid",
     inputPer1M: 0.33,
     outputPer1M: 0.71,
-    cachedInputPer1M: 0.17,
+    cachedInputPer1M: 0.165, // 50% off cached input
     cacheWritePer1M: 0.33,
     batchDiscount: 0.5,
-    batchNote: "Groq Batch API (50% off, 24h-7d window)",
+    batchNote: "Groq Batch API (50% off, non-stacking)",
     taskScores: {
       chat: 2,
       classification_extraction: 3,
@@ -375,10 +374,10 @@ export const MODELS: ModelPricing[] = [
     tier: "small",
     inputPer1M: 0.17,
     outputPer1M: 0.36,
-    cachedInputPer1M: 0.09,
+    cachedInputPer1M: 0.085, // 50% off cached input
     cacheWritePer1M: 0.17,
     batchDiscount: 0.5,
-    batchNote: "Groq Batch API (50% off, 24h-7d window)",
+    batchNote: "Groq Batch API (50% off, non-stacking)",
     taskScores: {
       chat: 2,
       classification_extraction: 2,
@@ -391,6 +390,8 @@ export const MODELS: ModelPricing[] = [
     checkedDate: PRICING_CHECKED_DATE,
   },
 ];
+
+export const MODEL_CATALOG: ModelPricing[] = MODELS;
 
 export const MODEL_BY_ID: Record<string, ModelPricing> = Object.fromEntries(
   MODELS.map((m) => [m.id, m]),

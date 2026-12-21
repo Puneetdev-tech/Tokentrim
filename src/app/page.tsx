@@ -2,7 +2,7 @@ import { TokenTrimApp } from "@/components/TokenTrimApp";
 
 const TRUST_CHIPS = [
   "6 providers",
-  "18 models",
+  "17 models",
   "Verified Dec 2026 rates",
   "Zero double-counting",
 ];

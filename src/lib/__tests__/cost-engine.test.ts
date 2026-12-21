@@ -11,7 +11,7 @@ const baseLine: WorkloadLine = {
   id: "line-1",
   label: "Support Chat Bot",
   provider: "openai",
-  modelId: "gpt-5.6-sol",
+  modelId: "gpt-6.3-astra",
   requestsPerMonth: 100_000,
   avgInputTokens: 2_000,
   avgOutputTokens: 500,
@@ -23,11 +23,11 @@ const baseLine: WorkloadLine = {
 
 describe("TokenTrim Cost Engine", () => {
   it("1. computes exact baseline monthly token cost from published rates", () => {
-    const sol = getModelOrThrow("gpt-5.6-sol");
-    // 100k * 2000 = 200M input tokens * $4/1M = $800
-    // 100k * 500  = 50M output tokens * $20/1M = $1000
-    const cost = calculateBaseMonthlyCost(sol, 100_000, 2_000, 500);
-    expect(cost).toBeCloseTo(1800, 2);
+    const astra = getModelOrThrow("gpt-6.3-astra");
+    // 100k * 2000 = 200M input tokens * $8/1M = $1600
+    // 100k * 500  = 50M output tokens * $40/1M = $2000
+    const cost = calculateBaseMonthlyCost(astra, 100_000, 2_000, 500);
+    expect(cost).toBeCloseTo(3600, 2);
   });
 
   it("2. covers all 6 required providers in the pricing catalog", () => {
@@ -68,13 +68,13 @@ describe("TokenTrim Cost Engine", () => {
     ).toBeCloseTo(result.selfServeOptimizedCost, 1);
 
     // Caching savings on the downgraded/routed model must be strictly smaller
-    // than naive caching savings on the original GPT-5.6 Sol model
+    // than naive caching savings on the original GPT-6.3 Astra model
     const naiveOriginalCacheSavings =
       ((baseLine.requestsPerMonth *
         baseLine.avgInputTokens *
         baseLine.cachedPrefixShare) /
         1_000_000) *
-      (4.0 - 0.4);
+      (8.0 - 0.4);
     expect(result.levers.caching).toBeLessThan(naiveOriginalCacheSavings);
   });
 
@@ -95,8 +95,8 @@ describe("TokenTrim Cost Engine", () => {
     const efficientLine: WorkloadLine = {
       id: "line-small",
       label: "Tiny Tagging Job",
-      provider: "openai",
-      modelId: "gpt-5-nano",
+      provider: "mistral",
+      modelId: "mistral-5-nano",
       requestsPerMonth: 10_000,
       avgInputTokens: 300,
       avgOutputTokens: 50,
@@ -121,7 +121,7 @@ describe("Plain-English Intake Schema Validation", () => {
           id: "support-bot",
           label: "Support Bot",
           provider: "openai",
-          modelId: "gpt-5.6-sol",
+          modelId: "gpt-6.3-astra",
           requestsPerMonth: 40_000,
           avgInputTokens: 2_500,
           avgOutputTokens: 400,
@@ -213,10 +213,10 @@ describe("Plain-English Intake Schema Validation", () => {
       return Boolean(model && model.provider === provider);
     };
 
-    expect(isCatalogValid("openai", "gpt-5.6-sol")).toBe(true);
+    expect(isCatalogValid("openai", "gpt-6.3-astra")).toBe(true);
     expect(isCatalogValid("openai", "gpt-99-imaginary")).toBe(false);
     expect(isCatalogValid("openai", "claude-opus-5-5")).toBe(false);
-    expect(isCatalogValid("anthropic", "gpt-5.6-sol")).toBe(false);
+    expect(isCatalogValid("anthropic", "gpt-6.3-astra")).toBe(false);
   });
 
   it("14. never routes good_enough traffic to a small model below the task quality threshold", () => {

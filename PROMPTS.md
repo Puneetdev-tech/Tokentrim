@@ -36,5 +36,5 @@ Return ONLY a JSON object matching:
   "notes": "Brief note on assumptions"
 }
 Valid provider:modelId pairs: <dynamically injected from MODELS>.
-If the user mentions "GPT-4-class", map to openai / gpt-5.6-sol. Never invent model IDs.
+If the user mentions "GPT-4-class", map to openai / gpt-6.3-astra. Never invent model IDs.
 ```

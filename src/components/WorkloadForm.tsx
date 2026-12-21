@@ -59,7 +59,7 @@ const DEFAULT_LINE: WorkloadLine = {
   id: "line-1",
   label: "Primary LLM Workload",
   provider: "openai",
-  modelId: "gpt-5.6-sol",
+  modelId: "gpt-6.3-astra",
   requestsPerMonth: 50_000,
   avgInputTokens: 2_000,
   avgOutputTokens: 500,
