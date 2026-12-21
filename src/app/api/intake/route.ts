@@ -60,20 +60,34 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 1. Per-IP rate limit (1-hour bucket)
+    // 1. Atomic per-IP rate limit (1-hour bucket, no check-then-upsert race)
     const ipHash = hashIp(req);
     const windowStart = new Date();
     windowStart.setMinutes(0, 0, 0);
 
-    const { data: rl } = await supabase
-      .from("rate_limits")
-      .select("request_count")
-      .eq("ip_hash", ipHash)
-      .eq("endpoint", "intake")
-      .eq("window_start", windowStart.toISOString())
-      .maybeSingle();
+    const { data: allowed, error: rlErr } = await supabase.rpc(
+      "consume_rate_limit",
+      {
+        p_ip_hash: ipHash,
+        p_endpoint: "intake",
+        p_window_start: windowStart.toISOString(),
+        p_max_requests: MAX_REQUESTS_PER_HOUR,
+      },
+    );
 
-    if (rl && rl.request_count >= MAX_REQUESTS_PER_HOUR) {
+    if (rlErr) {
+      console.error("consume_rate_limit error:", rlErr);
+      return NextResponse.json(
+        {
+          fallbackToManual: true,
+          error:
+            "AI intake is temporarily unavailable. Please use the manual form—the cost engine works identically.",
+        },
+        { status: 503 },
+      );
+    }
+
+    if (!allowed) {
       return NextResponse.json(
         {
           fallbackToManual: true,
@@ -83,16 +97,6 @@ export async function POST(req: NextRequest) {
         { status: 429 },
       );
     }
-
-    await supabase.from("rate_limits").upsert(
-      {
-        ip_hash: ipHash,
-        endpoint: "intake",
-        window_start: windowStart.toISOString(),
-        request_count: (rl?.request_count ?? 0) + 1,
-      },
-      { onConflict: "ip_hash,endpoint,window_start" },
-    );
 
     // 2. Reserve worst-case LLM cost before making the external call
     const { data: budgetOk, error: budgetErr } = await supabase.rpc(

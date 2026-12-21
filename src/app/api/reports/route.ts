@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { WorkloadLineSchema } from "@/lib/types";
+import { MODEL_BY_ID } from "@/lib/pricing";
 import { calculateCostReport } from "@/lib/cost-engine";
 import { getSupabaseAdmin } from "@/lib/server-clients";
 
@@ -17,6 +18,17 @@ export async function POST(req: NextRequest) {
   const parsed = SaveReportSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid workload" }, { status: 400 });
+  }
+
+  const invalidLine = parsed.data.workload.find((line) => {
+    const model = MODEL_BY_ID[line.modelId];
+    return !model || model.provider !== line.provider;
+  });
+  if (invalidLine) {
+    return NextResponse.json(
+      { error: "Unknown or mismatched model in workload" },
+      { status: 400 },
+    );
   }
 
   // Recompute deterministically on the server so clients can't forge savings

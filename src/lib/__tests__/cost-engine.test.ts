@@ -95,8 +95,8 @@ describe("TokenTrim Cost Engine", () => {
     const efficientLine: WorkloadLine = {
       id: "line-small",
       label: "Tiny Tagging Job",
-      provider: "groq",
-      modelId: "llama-3.1-8b-instant",
+      provider: "openai",
+      modelId: "gpt-5-nano",
       requestsPerMonth: 10_000,
       avgInputTokens: 300,
       avgOutputTokens: 50,
@@ -217,5 +217,22 @@ describe("Plain-English Intake Schema Validation", () => {
     expect(isCatalogValid("openai", "gpt-99-imaginary")).toBe(false);
     expect(isCatalogValid("openai", "claude-opus-5-5")).toBe(false);
     expect(isCatalogValid("anthropic", "gpt-5.6-sol")).toBe(false);
+  });
+
+  it("14. never routes good_enough traffic to a small model below the task quality threshold", () => {
+    const agenticLine: WorkloadLine = {
+      ...baseLine,
+      taskType: "agentic",
+      qualityRequirement: "good_enough",
+      cachedPrefixShare: 0,
+      batchableShare: 0,
+    };
+    const result = analyzeWorkloadLine(agenticLine);
+    const recommended = getModelOrThrow(result.recommendedModelId);
+    expect(recommended.taskScores.agentic).toBeGreaterThanOrEqual(2);
+    if (result.routerSmallModelId) {
+      const routed = getModelOrThrow(result.routerSmallModelId);
+      expect(routed.taskScores.agentic).toBeGreaterThanOrEqual(2);
+    }
   });
 });

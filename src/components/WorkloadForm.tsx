@@ -118,7 +118,15 @@ export function WorkloadForm({ onCalculate }: Props) {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          setLines(parsed);
+          const sanitized = parsed.filter(
+            (item): item is WorkloadLine =>
+              Boolean(item) &&
+              typeof item.modelId === "string" &&
+              MODEL_BY_ID[item.modelId]?.provider === item.provider,
+          );
+          if (sanitized.length > 0) {
+            setLines(sanitized);
+          }
         }
       }
     } catch {

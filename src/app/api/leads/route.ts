@@ -23,36 +23,36 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Please enter a valid email." }, { status: 400 });
   }
 
-  // Per-IP rate limit (5 leads / hour)
+  // Atomic per-IP rate limit (5 leads / hour, no check-then-upsert race)
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const ipHash = crypto.createHash("sha256").update(ip).digest("hex").slice(0, 24);
   const windowStart = new Date();
   windowStart.setMinutes(0, 0, 0);
 
-  const { data: rl } = await supabase
-    .from("rate_limits")
-    .select("request_count")
-    .eq("ip_hash", ipHash)
-    .eq("endpoint", "leads")
-    .eq("window_start", windowStart.toISOString())
-    .maybeSingle();
+  const { data: allowed, error: rlErr } = await supabase.rpc(
+    "consume_rate_limit",
+    {
+      p_ip_hash: ipHash,
+      p_endpoint: "leads",
+      p_window_start: windowStart.toISOString(),
+      p_max_requests: 5,
+    },
+  );
 
-  if (rl && rl.request_count >= 5) {
+  if (rlErr) {
+    console.error("consume_rate_limit error:", rlErr);
+    return NextResponse.json(
+      { error: "Unable to process submission right now. Please try again later." },
+      { status: 503 },
+    );
+  }
+
+  if (!allowed) {
     return NextResponse.json(
       { error: "Too many submissions. Please try again later." },
       { status: 429 },
     );
   }
-
-  await supabase.from("rate_limits").upsert(
-    {
-      ip_hash: ipHash,
-      endpoint: "leads",
-      window_start: windowStart.toISOString(),
-      request_count: (rl?.request_count ?? 0) + 1,
-    },
-    { onConflict: "ip_hash,endpoint,window_start" },
-  );
 
   let reportId: string | null = null;
   if (parsed.data.slug) {

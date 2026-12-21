@@ -1,6 +1,6 @@
 import type { ModelPricing } from "./types";
 
-export const PRICING_CHECKED_DATE = "2026-12-20";
+export const PRICING_CHECKED_DATE = "2026-12-21";
 
 export const MODELS: ModelPricing[] = [
   // --- OpenAI (https://developers.openai.com/api/docs/pricing) ---
@@ -280,7 +280,7 @@ export const MODELS: ModelPricing[] = [
     name: "Mistral 5 Nano",
     tier: "small",
     inputPer1M: 0.105,
-    outputPer1M: 0.4,
+    outputPer1M: 0.3, // Verified against docs.mistral.ai/inference/pricing
     cachedInputPer1M: 0.0125,
     cacheWritePer1M: 0.105,
     batchDiscount: 0.5,
@@ -344,15 +344,17 @@ export const MODELS: ModelPricing[] = [
   },
 
   // --- Groq Hosted Open-Weight (https://groq.com/pricing) ---
+  // Note: llama-3.3-70b-versatile and llama-3.1-8b-instant were deprecated June 17, 2026
+  // and decommissioned August 16, 2026 on Groq free/developer tiers.
   {
-    id: "llama-3.3-70b-versatile",
+    id: "openai/gpt-oss-120b",
     provider: "groq",
-    name: "Llama 3.3 70B (Groq)",
+    name: "GPT-OSS 120B (Groq)",
     tier: "flagship",
-    inputPer1M: 0.59,
-    outputPer1M: 0.79,
-    cachedInputPer1M: 0.295, // 50% off cached input
-    cacheWritePer1M: 0.59,
+    inputPer1M: 0.33,
+    outputPer1M: 0.71,
+    cachedInputPer1M: 0.17,
+    cacheWritePer1M: 0.33,
     batchDiscount: 0.5,
     batchNote: "Groq Batch API (50% off, 24h-7d window)",
     taskScores: {
@@ -367,44 +369,22 @@ export const MODELS: ModelPricing[] = [
     checkedDate: PRICING_CHECKED_DATE,
   },
   {
-    id: "gpt-oss-120b",
+    id: "openai/gpt-oss-20b",
     provider: "groq",
-    name: "GPT-OSS 120B (Groq)",
-    tier: "mid",
-    inputPer1M: 0.15,
-    outputPer1M: 0.6,
-    cachedInputPer1M: 0.075,
-    cacheWritePer1M: 0.15,
+    name: "GPT-OSS 20B (Groq)",
+    tier: "small",
+    inputPer1M: 0.17,
+    outputPer1M: 0.36,
+    cachedInputPer1M: 0.09,
+    cacheWritePer1M: 0.17,
     batchDiscount: 0.5,
     batchNote: "Groq Batch API (50% off, 24h-7d window)",
     taskScores: {
       chat: 2,
       classification_extraction: 2,
       summarisation: 2,
-      code_generation: 2,
-      rag_qa: 2,
-      agentic: 1,
-    },
-    sourceUrl: "https://groq.com/pricing",
-    checkedDate: PRICING_CHECKED_DATE,
-  },
-  {
-    id: "llama-3.1-8b-instant",
-    provider: "groq",
-    name: "Llama 3.1 8B Instant (Groq)",
-    tier: "small",
-    inputPer1M: 0.05,
-    outputPer1M: 0.08,
-    cachedInputPer1M: 0.025,
-    cacheWritePer1M: 0.05,
-    batchDiscount: 0.5,
-    batchNote: "Groq Batch API (50% off, 24h-7d window)",
-    taskScores: {
-      chat: 1,
-      classification_extraction: 2,
-      summarisation: 1,
       code_generation: 1,
-      rag_qa: 1,
+      rag_qa: 2,
       agentic: 1,
     },
     sourceUrl: "https://groq.com/pricing",

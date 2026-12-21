@@ -120,8 +120,11 @@ export function analyzeWorkloadLine(
     }))
     .sort((a, b) => a.cost - b.cost);
 
-  const smallModels = catalog
-    .filter((m) => m.tier === "small")
+  // Eligible small models MUST meet the user's task-specific quality threshold.
+  const qualifiedSmallModels = catalog
+    .filter(
+      (m) => m.tier === "small" && m.taskScores[line.taskType] >= minScore,
+    )
     .map((m) => ({
       model: m,
       cost: calculateBaseMonthlyCost(
@@ -132,7 +135,22 @@ export function analyzeWorkloadLine(
       ),
     }))
     .sort((a, b) => a.cost - b.cost);
-  const cheapestSmall = smallModels[0];
+  const cheapestQualifiedSmall = qualifiedSmallModels[0];
+
+  // For optional frontier routing (excluded from headline), allow tier-2+ small models only.
+  const optionalSmallModels = catalog
+    .filter((m) => m.tier === "small" && m.taskScores[line.taskType] >= 2)
+    .map((m) => ({
+      model: m,
+      cost: calculateBaseMonthlyCost(
+        m,
+        line.requestsPerMonth,
+        line.avgInputTokens,
+        line.avgOutputTokens,
+      ),
+    }))
+    .sort((a, b) => a.cost - b.cost);
+  const cheapestOptionalSmall = optionalSmallModels[0];
 
   // 1. Model Mix: mutually exclusive full downgrade OR routing (never both).
   // For "must_stay_frontier": keep current model; compute routing as optional only.
@@ -146,12 +164,12 @@ export function analyzeWorkloadLine(
   if (line.qualityRequirement === "must_stay_frontier") {
     if (
       currentModel.tier !== "small" &&
-      cheapestSmall &&
-      cheapestSmall.cost < currentMonthlyCost
+      cheapestOptionalSmall &&
+      cheapestOptionalSmall.cost < currentMonthlyCost
     ) {
-      // 30% easy traffic routed to small model — shown as optional, NOT in headline
+      // 30% easy traffic routed to a quality-checked small model — optional, NOT in headline
       optionalFrontierRoutingSavings =
-        (currentMonthlyCost - cheapestSmall.cost) * 0.3;
+        (currentMonthlyCost - cheapestOptionalSmall.cost) * 0.3;
     }
   } else {
     // Compare full downgrade vs. 50/50 routing on current model; pick whichever is cheaper
@@ -163,17 +181,17 @@ export function analyzeWorkloadLine(
 
     const canRoute =
       currentModel.tier !== "small" &&
-      cheapestSmall !== undefined &&
-      cheapestSmall.cost < currentMonthlyCost;
+      cheapestQualifiedSmall !== undefined &&
+      cheapestQualifiedSmall.cost < currentMonthlyCost;
     const routedCost = canRoute
-      ? currentMonthlyCost * 0.5 + cheapestSmall.cost * 0.5
+      ? currentMonthlyCost * 0.5 + cheapestQualifiedSmall.cost * 0.5
       : currentMonthlyCost;
 
     if (fullDowngradeCost <= routedCost && fullDowngradeCost < currentMonthlyCost) {
       recommendedModel = cheapestEligible.model;
       downgradeSavings = currentMonthlyCost - fullDowngradeCost;
-    } else if (routedCost < currentMonthlyCost && cheapestSmall) {
-      routerSmallModel = cheapestSmall.model;
+    } else if (routedCost < currentMonthlyCost && cheapestQualifiedSmall) {
+      routerSmallModel = cheapestQualifiedSmall.model;
       routedShare = 0.5;
       routingSavings = currentMonthlyCost - routedCost;
     }
