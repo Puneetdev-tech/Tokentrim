@@ -39,7 +39,7 @@ AI coding tools were wrong multiple times, and two errors stood out. First, Anti
 
 Looking honestly at both the final deployed product and how I managed the six-day timeline, here is my self-assessment across all five dimensions:
 
-- **Discipline — 5/10:** Waiting until Day 4 to write code compressed the build into a late sprint and cost me the steady multi-day commit cadence the assignment explicitly evaluates.
+- **Discipline — 5/10:** Waiting until Day 5 to write code compressed the build into a late sprint and cost me the steady multi-day commit cadence the assignment explicitly evaluates.
 - **Code quality — 8/10:** The TypeScript codebase is cleanly typed, keeps deterministic math isolated from AI intake and PII isolated from public routes, and passes lint, type-check, and 14 Vitest tests in CI.
 - **Design sense — 9/10:** Pushing past the initial bare form resulted in a cohesive, Product Hunt–ready interface with tactile sliders, 1-click presets, live spend badges, and an asymmetric Bento dashboard built without heavy UI libraries.
 - **Problem-solving — 8/10:** Untangling the stacked `/api/intake` failure across sandbox networking, Supabase `/rest/v1/` path duplication, and Groq reasoning-token truncation required disciplined log isolation rather than guesswork.
