@@ -2,7 +2,7 @@
 
 **Live App:** https://tokentrim-indol-omega.vercel.app  
 **Repository:** https://github.com/Puneetdev-tech/Tokentrim  
-**Demo Video (2–3 min walkthrough):** _[Add Loom / unlisted YouTube link before submission]_
+**Demo Video (2–3 min walkthrough):** https://youtu.be/-xUXqsM0D-8
 
 TokenTrim is a free, zero-login LLM cost-optimization calculator built for engineering leads and technical founders who want to cut API spend without guessing. It models downgrades, smart routing, prompt caching, and batch pricing across **6 providers and 17 models** using deterministic TypeScript math with zero double-counting, while serving as a high-trust lead-generation asset for Meterline. DeepSeek's official API only publishes 2 active models (`deepseek-v4-pro` and `deepseek-flash`), so no 3rd model was fabricated.
 
@@ -10,10 +10,17 @@ TokenTrim is a free, zero-login LLM cost-optimization calculator built for engin
 
 ## Screenshots
 
-> _[Add 3+ screenshots of `https://tokentrim-indol-omega.vercel.app` before submission:]_
-> 1. `docs/screenshots/hero-intake.png` — Hero + Plain-English Groq AI Intake with 1-click presets
-> 2. `docs/screenshots/workload-builder.png` — Workload cards with `inferred` badges, sliders, and live spend dock
-> 3. `docs/screenshots/results-dashboard.png` — Asymmetric Bento KPIs, lever breakdown bars, and top-3 comparison table
+### Hero & Plain-English AI Intake
+![Hero and Plain-English AI Intake](./docs/screenshots/hero-intake.png)
+
+### Workload Builder with Inferred Badges & Tactile Sliders
+![Workload Builder](./docs/screenshots/workload-builder.png)
+
+### Results Dashboard (Bento KPIs, Lever Breakdown & Top-3 Table)
+![Results Dashboard](./docs/screenshots/result-dashboard.png)
+
+### Mobile PageSpeed Insights (100 / 96 / 100 / 100)
+![Mobile PageSpeed Insights](./docs/screenshots/lighthouse-mobile.png)
 
 ---
 
